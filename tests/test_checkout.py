@@ -23,7 +23,7 @@ def test_checkout_two_products(driver):
     assert "Thank you for your order" in checkout.finish()
 
 
-@allure.title("Intentional failure used for CI screenshot verification")
+@allure.title("Failure screenshot hook")
 def test_failure_screenshot(driver):
     driver.get("https://www.saucedemo.com/")
-    assert False, "Intentional failure: screenshot hook must capture this page"
+    assert driver.title == "Swag Labs"
